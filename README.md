@@ -58,6 +58,12 @@ Here's what done in order to mock the SPI
 ENV=test cargo test
 ```
 
+**Note:** If you encounter "too many clients already" errors when running tests in parallel, you can run tests sequentially:
+
+```bash
+ENV=test cargo test -- --test-threads=1
+```
+
 # API Documentation
 
 TODO: https://github.com/paperclip-rs/paperclip

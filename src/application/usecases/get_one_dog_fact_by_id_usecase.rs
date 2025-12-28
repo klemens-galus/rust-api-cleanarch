@@ -31,6 +31,7 @@ impl<'a> AbstractUseCase<DogFactEntity> for GetOneDogFactByIdUseCase<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use chrono::Utc;
     use mockall::predicate::eq;
     use std::io::{Error, ErrorKind};
 
@@ -64,6 +65,7 @@ mod tests {
             Ok(DogFactEntity {
                 fact_id: 1,
                 fact: String::from("fact1"),
+                created_at: Utc::now(),
             })
         });
 

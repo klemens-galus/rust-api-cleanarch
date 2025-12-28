@@ -13,6 +13,11 @@ impl DbConnection {
 
         let manager = ConnectionManager::<PgConnection>::new(&database);
 
-        r2d2::Pool::new(manager).unwrap()
+        // Configure pool with smaller size to prevent connection exhaustion
+        // Especially important for tests running in parallel
+        r2d2::Pool::builder()
+            .max_size(5) // Reduced from default 10 to prevent "too many clients" errors
+            .build(manager)
+            .expect("Failed to create database connection pool")
     }
 }

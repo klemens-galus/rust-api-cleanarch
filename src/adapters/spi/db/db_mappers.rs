@@ -9,6 +9,7 @@ impl DbMapper<DogFactEntity, DogFact> for DogFactDbMapper {
         DogFact {
             id: entity.fact_id,
             fact: entity.fact,
+            created_at: entity.created_at,
         }
     }
 
@@ -16,6 +17,7 @@ impl DbMapper<DogFactEntity, DogFact> for DogFactDbMapper {
         DogFactEntity {
             fact_id: model.id,
             fact: model.fact,
+            created_at: model.created_at,
         }
     }
 }

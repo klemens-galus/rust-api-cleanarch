@@ -1,6 +1,9 @@
-table! {
+// @generated automatically by Diesel CLI.
+
+diesel::table! {
     dog_facts (id) {
         id -> Int4,
         fact -> Varchar,
+        created_at -> Timestamptz,
     }
 }

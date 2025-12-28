@@ -30,6 +30,7 @@ impl<'a> AbstractUseCase<Vec<DogFactEntity>> for GetAllDogFactsUseCase<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use chrono::Utc;
     use std::io::{Error, ErrorKind};
 
     use crate::{application::repositories::dog_facts_repository_abstract::MockDogFactsRepositoryAbstract, domain::dog_fact_entity::DogFactEntity};
@@ -77,10 +78,12 @@ mod tests {
                 DogFactEntity {
                     fact_id: 1,
                     fact: String::from("fact1"),
+                    created_at: Utc::now(),
                 },
                 DogFactEntity {
                     fact_id: 2,
                     fact: String::from("fact2"),
+                    created_at: Utc::now(),
                 },
             ])
         });
